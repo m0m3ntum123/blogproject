@@ -1,3 +1,4 @@
+from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
@@ -13,6 +14,7 @@ urlpatterns = [
     path('search/', search, name = 'search'),
     path('postlist/<slug>/', postlist, name = 'postlist'), 
     path('posts/', allposts, name = 'allposts'),
+    path('', include('posts.urls')),
     
 ]
 
