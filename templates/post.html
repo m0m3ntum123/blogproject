@@ -76,7 +76,53 @@
 	
 
 
-			<!--/ Post Content-->
+
+
+			<!-- Like, Favourite, and View Count -->
+			<div class="py-4 flex items-center gap-4">
+				<form method="post" style="display:inline;">
+					{% csrf_token %}
+					<button type="submit" name="like" class="px-4 py-2 rounded {{ user_like|yesno:'bg-red-500 text-white,bg-gray-200 text-gray-700' }}">
+						{% if user_like %}Unlike{% else %}Like{% endif %}
+					</button>
+					<span class="ml-2">{{ like_count }} like{{ like_count|pluralize }}</span>
+				</form>
+				<form method="post" style="display:inline;">
+					{% csrf_token %}
+					<button type="submit" name="favourite" class="px-4 py-2 rounded {{ user_fav|yesno:'bg-yellow-400 text-white,bg-gray-200 text-gray-700' }}">
+						{% if user_fav %}Unfavourite{% else %}Favourite{% endif %}
+					</button>
+					<span class="ml-2">{{ fav_count }} favourite{{ fav_count|pluralize }}</span>
+				</form>
+				<span class="ml-4 text-gray-600">Views: {{ post.view_count }}</span>
+			</div>
+
+			<!-- Comments Section -->
+			<div class="py-6">
+				<h2 class="text-2xl font-bold mb-4">Comments</h2>
+				{% if comments %}
+					<ul>
+						{% for comment in comments %}
+							<li class="mb-2 border-b pb-2">
+								<strong>{{ comment.user.username }}</strong> ({{ comment.created_at|date:"Y-m-d H:i" }}):<br>
+								{{ comment.content }}
+							</li>
+						{% endfor %}
+					</ul>
+				{% else %}
+					<p>No comments yet.</p>
+				{% endif %}
+
+				{% if user.is_authenticated %}
+				<form method="post" class="mt-4">
+					{% csrf_token %}
+					<textarea name="content" rows="3" class="w-full border rounded p-2" placeholder="Add a comment..."></textarea>
+					<button type="submit" class="mt-2 px-4 py-2 bg-pink-500 text-white rounded">Post Comment</button>
+				</form>
+				{% else %}
+				<p class="mt-4">You must be logged in to comment.</p>
+				{% endif %}
+			</div>
 
 		</div>
 
